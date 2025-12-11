@@ -1,0 +1,643 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario Tienda de Computadoras</title>
+    
+    <!-- Bootstrap 5 para modales -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Tus estilos existentes -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- NUEVO: Estilos para notificaciones -->
+    <link rel="stylesheet" href="css/notifications.css">
+    <style>
+        /* ===== CORRECCIÓN DE HEADER ===== */
+        .search-header {
+            background: linear-gradient(135deg, #1a2980 0%, #26d0ce 100%);
+            padding: 2.5rem 0;
+            margin-bottom: 2.5rem;
+            border-radius: 0 0 25px 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .search-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.3);
+            z-index: 1;
+        }
+        
+        .search-header .container {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .search-header h1 {
+            color: white !important;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            font-size: 2.5rem;
+        }
+        
+        .search-header h1 i {
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+        
+        .search-header small {
+            color: rgba(255, 255, 255, 0.9) !important;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+            font-size: 0.95rem;
+        }
+        
+        /* ===== CORRECCIÓN DE TARJETAS DE ESTADÍSTICAS ===== */
+        .stats-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            border: none;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border-left: 5px solid;
+        }
+        
+        .stats-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+        }
+        
+        /* Colores específicos para cada tarjeta */
+        .stats-card:nth-child(1) {
+            border-left-color: #667eea;
+        }
+        
+        .stats-card:nth-child(2) {
+            border-left-color: #764ba2;
+        }
+        
+        .stats-card:nth-child(3) {
+            border-left-color: #f093fb;
+        }
+        
+        .stats-card:nth-child(4) {
+            border-left-color: #f5576c;
+        }
+        
+        .stats-card i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        
+        /* Colores de iconos */
+        .stats-card:nth-child(1) i {
+            color: #667eea;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .stats-card:nth-child(2) i {
+            color: #764ba2;
+            background: linear-gradient(135deg, #764ba2, #f093fb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .stats-card:nth-child(3) i {
+            color: #f093fb;
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .stats-card:nth-child(4) i {
+            color: #f5576c;
+            background: linear-gradient(135deg, #f5576c, #667eea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .stats-card h3 {
+            color: #2d3748 !important;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stats-card p {
+            color: #4a5568 !important;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 0;
+        }
+        
+        /* ===== CORRECCIÓN DE TARJETAS DE PRODUCTOS ===== */
+        .producto-card {
+            background: white;
+            border-radius: 12px;
+            border: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .producto-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+        
+        .producto-card .card-title {
+            color: #2d3748 !important;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .producto-card .card-text {
+            color: #4a5568 !important;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        .producto-card .text-primary {
+            color: #667eea !important;
+            font-weight: 700;
+        }
+        
+        .producto-card .text-muted {
+            color: #718096 !important;
+        }
+        
+        /* Badges con mejor contraste */
+        .badge {
+            font-weight: 600;
+            padding: 0.4em 0.8em;
+            border-radius: 20px;
+        }
+        
+        .badge.bg-success {
+            background: linear-gradient(135deg, #48bb78, #38a169) !important;
+            color: white !important;
+        }
+        
+        .badge.bg-warning {
+            background: linear-gradient(135deg, #ed8936, #dd6b20) !important;
+            color: white !important;
+        }
+        
+        .badge.bg-danger {
+            background: linear-gradient(135deg, #f56565, #e53e3e) !important;
+            color: white !important;
+        }
+        
+        .badge.bg-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2) !important;
+            color: white !important;
+        }
+        
+        .badge.bg-info {
+            background: linear-gradient(135deg, #0bc5ea, #00b5d8) !important;
+            color: white !important;
+        }
+        
+        /* ===== BOTÓN DE LIMPIAR BÚSQUEDA ===== */
+        .btn-clear-search {
+            position: absolute;
+            right: 60px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: white;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #718096;
+            font-size: 1.2rem;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: all 0.2s ease;
+        }
+        
+        .btn-clear-search:hover {
+            color: #e53e3e;
+            background: #fff5f5;
+            box-shadow: 0 5px 15px rgba(229, 62, 62, 0.2);
+        }
+        
+        /* ===== CAJA DE BÚSQUEDA ===== */
+        .search-box .input-group {
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            border-radius: 50px;
+            overflow: hidden;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+        
+        .search-box input {
+            border: none;
+            padding: 18px 25px;
+            font-size: 1.1rem;
+            background: rgba(255, 255, 255, 0.95) !important;
+            color: #2d3748 !important;
+        }
+        
+        .search-box input::placeholder {
+            color: #a0aec0 !important;
+        }
+        
+        .search-box input:focus {
+            background: white !important;
+            color: #2d3748 !important;
+            box-shadow: none !important;
+        }
+        
+        .search-box .input-group-text {
+            background: rgba(255, 255, 255, 0.95) !important;
+            border: none !important;
+            color: #667eea !important;
+            font-size: 1.2rem;
+            padding-right: 20px;
+        }
+        
+        /* ===== BOTONES DE FILTRO ===== */
+        .btn-group-vertical .btn {
+            text-align: left;
+            padding: 12px 15px;
+            border-radius: 8px !important;
+            margin-bottom: 8px;
+            border: 1px solid #e2e8f0;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-group-vertical .btn:hover {
+            transform: translateX(5px);
+            border-color: #cbd5e0;
+        }
+        
+        .btn-group-vertical .btn.active {
+            transform: translateX(8px);
+            border-color: transparent;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .btn-group-vertical .btn i {
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .search-header {
+                padding: 1.5rem 0;
+                border-radius: 0 0 15px 15px;
+            }
+            
+            .search-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .stats-card {
+                margin-bottom: 1rem;
+            }
+            
+            .stats-card h3 {
+                font-size: 1.5rem;
+            }
+            
+            .btn-clear-search {
+                right: 50px;
+                width: 32px;
+                height: 32px;
+            }
+        }
+        
+        /* ===== TÍTULOS DE SECCIONES ===== */
+        .card-header h2,
+        .card-header h5 {
+            color: #2d3748 !important;
+        }
+        
+        .form-container h2 {
+            color: #2d3748 !important;
+        }
+        
+        /* ===== ESTADO VACÍO ===== */
+        .empty-state h3,
+        .empty-state h4,
+        .empty-state h5 {
+            color: #4a5568 !important;
+        }
+        
+        .empty-state p {
+            color: #718096 !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- NUEVO: Header con búsqueda (Historia 3) -->
+    <div class="search-header">
+        <div class="container">
+            <h1 class="text-white mb-4">
+                <i class="fas fa-laptop-code me-2"></i>
+                Inventario Tienda de Computadoras
+            </h1>
+            
+            <!-- Sistema de Búsqueda -->
+            <div class="search-box">
+                <div class="input-group input-group-lg shadow" style="position: relative;">
+                    <input type="text" 
+                           id="search-products"
+                           class="form-control border-0 py-3"
+                           placeholder="Buscar productos por nombre, código, descripción..."
+                           aria-label="Buscar productos">
+                    <span class="input-group-text bg-white border-0">
+                        <i class="fas fa-search text-muted"></i>
+                    </span>
+                </div>
+                <small class="text-white-50 mt-2 d-block">
+                    <i class="fas fa-info-circle me-1"></i>
+                    Escribe para buscar en tiempo real. Presiona "×" para limpiar.
+                </small>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Estadísticas rápidas -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="stats-card">
+                    <i class="fas fa-boxes"></i>
+                    <h3 id="total-products">0</h3>
+                    <p class="text-muted mb-0">Productos Totales</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stats-card">
+                    <i class="fas fa-dollar-sign"></i>
+                    <h3 id="total-value">$0</h3>
+                    <p class="text-muted mb-0">Valor Total</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stats-card">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h3 id="low-stock">0</h3>
+                    <p class="text-muted mb-0">Stock Bajo</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stats-card">
+                    <i class="fas fa-search"></i>
+                    <h3 id="search-results">0</h3>
+                    <p class="text-muted mb-0">Resultados</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-4">
+                <!-- Formulario de Producto -->
+                <div class="form-container card shadow-sm mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h2 class="mb-0" id="form-title">
+                            <i class="fas fa-plus-circle me-2"></i>
+                            Agregar Nuevo Producto
+                        </h2>
+                    </div>
+                    <div class="card-body">
+                        <form id="producto-form">
+                            <input type="hidden" id="producto-id">
+                            <div class="mb-3">
+                                <label for="codigo" class="form-label">
+                                    <i class="fas fa-barcode me-1"></i>Código:
+                                </label>
+                                <input type="text" id="codigo" class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="nombre" class="form-label">
+                                    <i class="fas fa-tag me-1"></i>Nombre:
+                                </label>
+                                <input type="text" id="nombre" class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="foto-upload" class="form-label">
+                                    <i class="fas fa-camera me-1"></i>Foto del artículo:
+                                </label>
+                                <input type="file" id="foto-upload" class="form-control" accept="image/*">
+                                <div class="mt-2 text-center">
+                                    <img id="foto-preview" src="#" alt="Vista previa" 
+                                         style="max-width: 200px; display: none; border-radius: 8px;">
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="descripcion" class="form-label">
+                                    <i class="fas fa-align-left me-1"></i>Descripción:
+                                </label>
+                                <textarea id="descripcion" class="form-control" rows="3" required></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="cantidad" class="form-label">
+                                    <i class="fas fa-boxes me-1"></i>Cantidad:
+                                </label>
+                                <input type="number" id="cantidad" class="form-control" min="0" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="precio" class="form-label">
+                                    <i class="fas fa-dollar-sign me-1"></i>Precio ($):
+                                </label>
+                                <input type="number" id="precio" class="form-control" min="0" step="0.01" required>
+                            </div>
+                            <div class="d-grid gap-2">
+                                <button type="submit" id="save" class="btn btn-success btn-lg">
+                                    <i class="fas fa-save me-1"></i> Guardar
+                                </button>
+                                <button type="button" id="cancel-btn" class="btn btn-outline-secondary">
+                                    <i class="fas fa-times me-1"></i> Cancelar
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- Filtros Rápidos -->
+                <div class="card shadow-sm">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-filter me-2"></i>Filtros Rápidos
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="btn-group-vertical w-100" role="group">
+                            <button type="button" class="btn btn-outline-primary text-start" data-filter="all">
+                                <i class="fas fa-th-list me-2"></i>Todos los productos
+                            </button>
+                            <button type="button" class="btn btn-outline-warning text-start" data-filter="low">
+                                <i class="fas fa-exclamation-triangle me-2"></i>Stock bajo (< 10)
+                            </button>
+                            <button type="button" class="btn btn-outline-success text-start" data-filter="high">
+                                <i class="fas fa-check-circle me-2"></i>Stock alto (≥ 20)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-8">
+                <!-- Lista de Productos -->
+                <div class="productos-container card shadow-sm">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h2 class="mb-0">
+                            <i class="fas fa-boxes me-2"></i>Lista de Productos
+                            <span class="badge bg-primary ms-2" id="product-count">0</span>
+                        </h2>
+                        <div>
+                            <button class="btn btn-sm btn-outline-primary me-2" id="btn-refresh">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-success" id="btn-export">
+                                <i class="fas fa-file-export"></i> Exportar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <!-- Mensaje cuando no hay productos -->
+                        <div id="empty-message" class="text-center py-5" style="display: none;">
+                            <i class="fas fa-box-open fa-4x text-muted mb-3"></i>
+                            <h3 class="text-muted">No hay productos</h3>
+                            <p class="text-muted">Comienza agregando tu primer producto al inventario</p>
+                        </div>
+                        
+                        <!-- Grid de productos -->
+                        <div id="productos-list" class="row row-cols-1 row-cols-md-2 g-4"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Sistema de Notificaciones (Historia 12) -->
+    <script src="js/notifications.js"></script>
+    
+    <!-- Main JS con todas las funcionalidades integradas -->
+    <script src="js/main.js"></script>
+    
+    <!-- Script de inicialización -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('🚀 Sistema de Inventario inicializado');
+        
+        // Mostrar notificación de bienvenida
+        setTimeout(() => {
+            if (window.notificationSystem) {
+                window.notificationSystem.show('info', 
+                    '¡Bienvenido al sistema de inventario! Usa la búsqueda para encontrar productos rápidamente.', 
+                    5000);
+            }
+        }, 1000);
+        
+        // Configurar botones de filtro
+        document.querySelectorAll('[data-filter]').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const filter = this.dataset.filter;
+                applyFilter(filter);
+                
+                // Mostrar notificación del filtro aplicado
+                if (window.notificationSystem) {
+                    const messages = {
+                        'all': 'Mostrando todos los productos',
+                        'low': 'Filtrando productos con stock bajo',
+                        'high': 'Filtrando productos con stock alto'
+                    };
+                    window.notificationSystem.show('info', messages[filter], 2000);
+                }
+            });
+        });
+        
+        // Configurar botón de refresh
+        document.getElementById('btn-refresh').addEventListener('click', function() {
+            const btn = this;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+            btn.disabled = true;
+            
+            // Simular recarga
+            setTimeout(() => {
+                window.location.reload();
+            }, 500);
+        });
+        
+        // Configurar botón de exportar
+        document.getElementById('btn-export').addEventListener('click', function() {
+            if (window.notificationSystem) {
+                window.notificationSystem.show('info', 
+                    'Función de exportación en desarrollo', 
+                    3000);
+            }
+        });
+    });
+    
+    function applyFilter(filter) {
+        const products = document.querySelectorAll('.producto-card');
+        let visibleCount = 0;
+        
+        products.forEach(card => {
+            const stock = parseInt(card.dataset.stock);
+            let show = true;
+            
+            switch(filter) {
+                case 'low':
+                    show = stock < 10;
+                    break;
+                case 'high':
+                    show = stock >= 20;
+                    break;
+                default:
+                    show = true;
+                    break;
+            }
+            
+            card.style.display = show ? '' : 'none';
+            if (show) visibleCount++;
+        });
+        
+        // Actualizar contador
+        document.getElementById('product-count').textContent = visibleCount;
+        document.getElementById('search-results').textContent = visibleCount;
+        
+        // Mostrar mensaje si no hay resultados
+        const emptyMsg = document.getElementById('empty-message');
+        const productGrid = document.getElementById('productos-list');
+        
+        if (visibleCount === 0 && filter !== 'all') {
+            if (emptyMsg) emptyMsg.style.display = 'block';
+            if (productGrid) productGrid.style.display = 'none';
+        } else {
+            if (emptyMsg) emptyMsg.style.display = 'none';
+            if (productGrid) productGrid.style.display = 'grid';
+        }
+    }
+    </script>
+</body>
+</html>
